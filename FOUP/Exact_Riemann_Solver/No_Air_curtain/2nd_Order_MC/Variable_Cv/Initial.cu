@@ -13,16 +13,22 @@ __global__ void GPU_Initial(float *d_p0, float *d_p1, float *d_p2, float *d_p3, 
 	int is_wafer, num_wafers;
 	float R_mix, wafer_thickness, total_span_Y, start_Y, pitch_Y, y_bottom, y_top;
 
+	float X_WALL = 0.344;
+	float X_ME_RIGHT = 0.959;
+	float Y_OUTLET_TOP = 0.12;
+	float Y_FOUP_BOTTOM = 0.782;
+	float Y_FOUP_TOP = 1.102;
 	if (INDEX < N_CELLS){
 		d_B[INDEX] = 0.0;
 		MAX_Freq[INDEX] = 0.0;
 		d_MAX_CFL[INDEX] = 0.0;
+
 		if (i >= 2 && i < NX + 2 && j >= 2 && j < NY + 2){
 			d_p3[INDEX] = 300.0; // T = 300 K
 			d_p4[INDEX] = 101325.0; // P = 1 atm
 
 			// If B[INDEX] = 1 ==> walls, else B[INDEX] = 0 ==> Not wall
-			if ( (X > 0.0 && X < 0.344 && ( (Y > 0.0 && Y < 0.662) || (Y > 0.982 && Y < 1.55) ) ) ){
+			if ( (X < X_WALL && ( (Y > Y_OUTLET_TOP && Y < Y_FOUP_BOTTOM) || (Y > Y_FOUP_TOP) )) || (X > X_ME_RIGHT && Y > Y_OUTLET_TOP) ){
 				d_B[INDEX] = 1.0;
 			} else {
 				is_wafer = 0;
@@ -31,7 +37,7 @@ __global__ void GPU_Initial(float *d_p0, float *d_p1, float *d_p2, float *d_p3, 
 					num_wafers = 10;
 
 					total_span_Y = 0.3; // Total hight of all wafers
-					start_Y = 0.68; // Hight of first wafer
+					start_Y = 0.8; // Hight of first wafer
 					pitch_Y = total_span_Y / num_wafers;
 					for (int k = 0; k < num_wafers; k++) {
 				        	y_bottom = start_Y + k * pitch_Y;

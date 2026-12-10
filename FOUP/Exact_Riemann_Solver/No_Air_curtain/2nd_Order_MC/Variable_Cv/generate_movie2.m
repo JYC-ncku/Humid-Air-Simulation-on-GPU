@@ -1,6 +1,6 @@
 function generate_movie2()
 
-    NO_RESULTS = 150;
+    NO_RESULTS = 40;
 
     f = figure('Visible', 'off');
 
@@ -10,8 +10,8 @@ function generate_movie2()
     open(v);
 
     % --- 網格參數設定（等 2 倍網格跑完，把這裡改成 768 和 1240 即可） ---
-    NX = 768;
-    NY = 1240;
+    NX = 424;
+    NY = 668;
 
     % 預先建立純灰色底圖（RGB = [0.7 0.7 0.7]，不受任何 colormap 影響）
     gray_img = 0.7 * ones(NY, NX, 3);

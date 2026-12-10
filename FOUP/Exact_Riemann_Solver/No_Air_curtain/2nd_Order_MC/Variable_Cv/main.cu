@@ -9,9 +9,9 @@
 
 int main(){
 	cudaSetDevice(1);
-	int NX = 768;
-	int NY = 1240;
-	int N_CELLS = (NX+4) * (NY+4); // 1 Ghost cells
+	int NX = 424;
+	int NY = 668;
+	int N_CELLS = (NX+4) * (NY+4); // 2 Ghost cells
 	 // p0: Density (rho), p1: X-velocity (u), p2: Y-velocity (v), p3: Temperature (T), p4: Pressure (p), p5: Mass fraction (Y_v), p6: Relative humidity (RH)
 	float *h_p0, *h_p1, *h_p2, *h_p3, *h_p4, *h_p5, *h_p6, *h_B,
 	      *d_p0, *d_p1, *d_p2, *d_p3, *d_p4, *d_p5, *d_p6, *d_B,
@@ -19,10 +19,10 @@ int main(){
 	      *d_interface_p, *d_flux_X, *d_flux_Y,
 	      *MAX_Freq, *d_MAX_CFL,
 	      *d_mass_old, *d_momentum_X_old, *d_momentum_Y_old, *d_energy_old, *d_mass_fraction_old;
-	float L = 0.959; // unit: m
-	float H = 1.55; // unit: m
+	float L = 1.059; // unit: m
+	float H = 1.670; // unit: m
 	double t = 0;
-	double t_FINAL = 75.0; // unit: s
+	double t_FINAL = 20.0; // unit: s
 	float CFL = 0.8;
 	float dx = L/NX; // 0.0025
 	float dy = H/NY; // 0.0025
