@@ -22,11 +22,11 @@ int main(){
 	float L = 1.059; // unit: m
 	float H = 1.670; // unit: m
 	double t = 0;
-	double t_FINAL = 20.0; // unit: s
+	double t_FINAL = 75.0; // unit: s
 	float CFL = 0.8;
 	float dx = L/NX; // 0.0025
 	float dy = H/NY; // 0.0025
-	float D = 1.837e-5; // Diffusivity of water vapor. unit:(m^2/s)
+	float D = 2.56e-5; // Diffusivity of water vapor. unit:(m^2/s)
 	float mu = 1.83e-5; // Dynamic Viscosity unit:(Pa * s)
 	float K = 0.026; // Thermal Conductivity (W/(m * K))
 	float R_bar = 8.3145; // unti:J/(mol*K)

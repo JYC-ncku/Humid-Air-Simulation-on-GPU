@@ -1,11 +1,11 @@
 function generate_movie2()
 
-    NO_RESULTS = 40;
+    NO_RESULTS = 150;
 
     f = figure('Visible', 'off');
 
     v = VideoWriter('Velocity_Streamlines_with_Wafers_75s.avi');
-    v.FrameRate = 5;
+    v.FrameRate = 10;
     v.Quality = 100;
     open(v);
 
@@ -53,9 +53,9 @@ function generate_movie2()
         hold off;
 
         axis equal;
-        axis([0 0.959 0 1.55]);
-        xticks(0.1:0.1:0.959);
-        yticks(0.1:0.1:1.55);
+        axis([0 1.059 0 1.67]);
+        xticks(0.1:0.1:1.059);
+        yticks(0.1:0.1:1.67);
         xlabel('X (m)');
         ylabel('Y (m)');
         title(sprintf('FOUP Velocity Streamlines between 0s ~ 75s (Frame %d)', frame_idx));

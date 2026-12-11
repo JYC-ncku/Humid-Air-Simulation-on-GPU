@@ -1,6 +1,6 @@
 function [u] = generate_movie()
 
-NO_RESULTS = 40;
+NO_RESULTS = 150;
 M(NO_RESULTS) = struct('cdata', [], 'colormap', []);
 f = figure;
 f.Visible = 'off';
@@ -10,8 +10,8 @@ f.Visible = 'off';
 % Mass_Fraction
 % Relative_Humidity
 
-v = VideoWriter('Relative_Humiditiy_Exact_Riemann_Variable_Cv_75s_GPU_MC_No_Air_Curtain');
-v.FrameRate = 5;    % Set frames per second (optional)
+v = VideoWriter('Relative_Humidity_Exact_Riemann_Variable_CV_75s_GPU_MC_No_Air_Curtain');
+v.FrameRate = 10;    % Set frames per second (optional)
 v.Quality = 100;     % Set quality from 0 to 100 (optional)
 open(v);
 for i = 1:1:NO_RESULTS
@@ -23,9 +23,9 @@ A = load(filename);
     shading flat
     colorbar;
     axis equal; 
-    axis([0 0.959 0 1.55]);
-    xticks(0.1:0.1:0.959);
-    yticks(0.1:0.1:1.55);
+    axis([0 1.059 0 1.676]);
+    xticks(0.1:0.1:1.059);
+    yticks(0.1:0.1:1.676);
     xlabel('X (m)');
     ylabel('Y (m)');
     % xticks(0.1:0.1:0.959);
